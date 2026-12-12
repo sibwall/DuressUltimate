@@ -68,8 +68,6 @@ public class MyAccessibilityService extends AccessibilityService {
 			UserManager userManager = (UserManager) getSystemService(Context.USER_SERVICE);
 			KeyguardManager keyguardManager = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
 			if (userManager == null || !userManager.isUserUnlocked() || keyguardManager == null || (!keyguardManager.isDeviceSecure() && android.os.SystemClock.elapsedRealtime() < 140_000)) wiper.isBootWipe(this);						
-			SharedPreferences prefs = getApplicationContext().createDeviceProtectedStorageContext().getSharedPreferences("prefs", MODE_PRIVATE);
-            lock = dpm.getCurrentFailedPasswordAttempts() > CryptoManager.getInt(prefs, CryptoManager.BFU_ALIAS, "counter", 0);                         		
 			StartSilentKeepAlive();
 		} else {
 			PENDING_ADMIN_TO_START_FGS = 1;
@@ -152,8 +150,6 @@ public class MyAccessibilityService extends AccessibilityService {
 
 		if (PENDING_ADMIN_TO_START_FGS == 1) {
 			PENDING_ADMIN_TO_START_FGS = 0;
-			SharedPreferences p1 = getApplicationContext().createDeviceProtectedStorageContext().getSharedPreferences("prefs", MODE_PRIVATE);
-            lock = dpm.getCurrentFailedPasswordAttempts() > CryptoManager.getInt(p1, CryptoManager.BFU_ALIAS, "counter", 0);                         					
 			StartSilentKeepAlive();
 		}
         
