@@ -35,8 +35,6 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 
 public class MyAccessibilityService extends AccessibilityService {
-
-	private boolean lock = true;
 	
 	private BroadcastReceiver usbReceiver;
 	  
@@ -105,7 +103,6 @@ public class MyAccessibilityService extends AccessibilityService {
 				KeyguardManager km = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
 				UserManager um = (UserManager) getSystemService(Context.USER_SERVICE);				
 				if ((um.isUserUnlocked() || android.os.SystemClock.elapsedRealtime() > 70_000) && km.isDeviceSecure() && km.isKeyguardLocked()) wiper.isUSBwipe(MyAccessibilityService.this);
-
 			
 			}
 		};
@@ -118,15 +115,14 @@ public class MyAccessibilityService extends AccessibilityService {
 
     private void setWipeLimit(int limit) {
         try {
-			if (lock) limit = 1; 
 			DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);            			
 			ComponentName adminName = new ComponentName(this, MyDeviceAdminReceiver.class);
-            dpm.setMaximumFailedPasswordsForWipe(adminName, limit);
+            if (limit == 1) limit += dpm.getCurrentFailedPasswordAttempts();            
+			dpm.setMaximumFailedPasswordsForWipe(adminName, limit);
 			SharedPreferences prefs = getApplicationContext().createDeviceProtectedStorageContext().getSharedPreferences("prefs", MODE_PRIVATE);            
-			if (!lock) CryptoManager.putInt(prefs, CryptoManager.BFU_ALIAS, "counter", dpm.getCurrentFailedPasswordAttempts());
-        } catch (Throwable ignored) {} 
+		} catch (Throwable ignored) {} 
     }
-
+	
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
 
