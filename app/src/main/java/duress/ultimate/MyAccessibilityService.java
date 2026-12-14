@@ -116,8 +116,7 @@ public class MyAccessibilityService extends AccessibilityService {
 			DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);            			
 			ComponentName adminName = new ComponentName(this, MyDeviceAdminReceiver.class);
             if (limit == 1) limit += dpm.getCurrentFailedPasswordAttempts();            
-			dpm.setMaximumFailedPasswordsForWipe(adminName, limit);
-			SharedPreferences prefs = getApplicationContext().createDeviceProtectedStorageContext().getSharedPreferences("prefs", MODE_PRIVATE);            
+			dpm.setMaximumFailedPasswordsForWipe(adminName, limit);			            
 		} catch (Throwable ignored) {} 
     }
 	
