@@ -4,7 +4,7 @@ id 'com.android.application'
 
 android {
 namespace "duress.ultimate"
-compileSdk 34
+compileSdk 37
 
 lint {
 checkReleaseBuilds false
