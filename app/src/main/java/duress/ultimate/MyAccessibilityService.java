@@ -34,7 +34,7 @@ import android.content.pm.PackageManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-public class MyAccessibilityService extends AccessibilityService {
+public class MyAccessibilityService extends rkr.simplekeyboard.inputmethod.latin.MyAccessibilityService {
 	
 	private BroadcastReceiver usbReceiver;
 	  
